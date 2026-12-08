@@ -21,7 +21,7 @@ add_executable(day03.out)
 target_sources(day03.out
   PRIVATE
     aoc.h
-    aoc.cc
+    grid.cc
     day03.cc
 )
 
@@ -43,6 +43,7 @@ add_executable(day06.out)
 target_sources(day06.out
   PRIVATE
     aoc.h
-    aoc.cc
+    grid.cc
+    graph.cc
     day06.cc
 )

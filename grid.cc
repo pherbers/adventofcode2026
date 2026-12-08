@@ -1,6 +1,5 @@
 #include "aoc.h"
 
-
 template<class T>
 Grid<T>::Grid(int sizeX, int sizeY, T fillvalue) {
     this->sizeX = sizeX;
@@ -78,8 +77,6 @@ T Grid<T>::set(int x, int y, T val) {
     return prev;
 }
 
-template class Grid<char>;
-template class Grid<int>;
 
 template<class T>
 std::string Grid<T>::repr() {
@@ -93,37 +90,43 @@ std::string Grid<T>::repr() {
     return printmap.str();
 }
 
-Graph::Graph() {}
-
-
-void Graph::add_edge(int node_a, int node_b) {
-    if(!edges.contains(node_a)) {
-        edges[node_a] = new std::vector<int>();
-    }
-    edges[node_a]->push_back(node_b);
-
-    if(!edges.contains(node_b)) {
-        edges[node_b] = new std::vector<int>();
-    }
-    edges[node_b]->push_back(node_a);
-}
-
-
-
-std::vector<int>* Graph::get_edges(int node) {
-    return edges[node];
-}
-
-bool Graph::has_edge(int node_a, int node_b) {
-    if(edges.contains(node_a))
-        for(auto node : *edges[node_a]) {
-            if(node_b == node)
-                return true;
+template<class T>
+void Grid<T>::rot90() {
+    T* buffer = new T[sizeX * sizeY];
+    for(int y = 0; y < sizeY; y++) {
+        for(int x = 0; x < sizeX; x++) {
+            buffer[x * sizeY + (sizeY - y - 1)] = _gridmap[y * sizeX + x];
         }
-    return false;
+    }
+    delete _gridmap;
+    _gridmap = buffer;
 }
-int Graph::degree(int node) {
-    if(!edges.contains(node))
-        return 0;
-    return edges[node]->size();
+
+template<class T>
+void Grid<T>::flip() {
+    T* buffer = new T[sizeX * sizeY];
+    for(int y = 0; y < sizeY; y++) {
+        for(int x = 0; x < sizeX; x++) {
+            buffer[y * sizeX + x] = _gridmap[x * sizeY + y];
+        }
+    }
+    delete _gridmap;
+    _gridmap = buffer;
 }
+
+template<class T>
+std::pair<int, int> Grid<T>::find(T val) {
+    for(int y = 0; y < sizeY; y++) {
+        for(int x = 0; x < sizeX; x++) {
+            if(val == get(x, y)) {
+                return std::pair<int, int>(x, y);
+            }
+        }
+    }
+    return std::pair<int, int>(-1, -1);
+}
+
+
+// init templates
+template class Grid<char>;
+template class Grid<int>;

@@ -46,6 +46,15 @@ public:
     // Set a grid value
     T set(int x, int y, T val);
 
+    // Slow search through the grid
+    std::pair<int, int> find(T val);
+
+    // Rotates the grid by 90 degrees
+    void rot90();
+
+    // Flips x and y axis
+    void flip();
+
     // Get a string representation of the grid for printing
     std::string repr();
 };

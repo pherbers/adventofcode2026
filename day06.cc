@@ -15,6 +15,27 @@
 
 using namespace std;
 
+
+void check_grid(Grid<int> &g) {
+    int offset_x, offset_y;
+    auto pos1 = g.find(1);
+    offset_x = 47 - pos1.first;
+    offset_y = 30 - pos1.second;
+    if( g.get(47 - offset_x, 30 - offset_y) == 1 &&
+        g.get(29 - offset_x, 59 - offset_y) == 2 &&
+        g.get(56 - offset_x, 35 - offset_y) ==3
+    ) {
+        auto pos = g.find(1);
+        cout << "1 found at (" << pos.first + offset_x << ", " << pos.second + offset_y << ")" << endl;
+        pos = g.find(2);
+        cout << "2 found at (" << pos.first + offset_x << ", " << pos.second + offset_y << ")" << endl;
+        pos = g.find(3);
+        cout << "3 found at (" << pos.first + offset_x << ", " << pos.second + offset_y << ")" << endl;
+        auto pos2026 =  g.find(2026);
+        cout << "2026 found at (" << pos2026.first + offset_x << ", " << pos2026.second + offset_y << ")" << endl;
+    }
+}
+
 void run_day(std::ifstream *infile) {
 
     Graph g;
@@ -76,7 +97,7 @@ void run_day(std::ifstream *infile) {
             }
         }
     }
-    cout << grid.repr() << endl;
+
     // do the top row
     for(int x = 1; x < grid_size; x++) {
         int left = grid.get(x-1, 0);
@@ -111,17 +132,40 @@ void run_day(std::ifstream *infile) {
                     if(c1 == c2) {
                         grid.set(x, y, c1);
                         closed[c1] = true;
-                        goto arigato;
+                        goto arigato_mr_roboto;
                     }
                 }
             }
-            arigato:
+            arigato_mr_roboto:
         }
     }
 
     cout << grid.repr() << endl;
 
     cout << "Center point: " << grid.get(grid_size / 2, grid_size / 2) << endl;
+
+    check_grid(grid);
+    grid.rot90();
+    cout << "Rotating..." << endl;
+    check_grid(grid);
+    grid.rot90();
+    cout << "Rotating..." << endl;
+    check_grid(grid);
+    grid.rot90();
+    cout << "Rotating..." << endl;
+    check_grid(grid);
+    grid.flip();
+    cout << "Flipping..." << endl;
+    check_grid(grid);
+    grid.rot90();
+    cout << "Rotating..." << endl;
+    check_grid(grid);
+    grid.rot90();
+    cout << "Rotating..." << endl;
+    check_grid(grid);
+    grid.rot90();
+    cout << "Rotating..." << endl;
+    check_grid(grid);
 }
 
 

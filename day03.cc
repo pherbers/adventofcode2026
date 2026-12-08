@@ -5,7 +5,7 @@
 using namespace std;
 
 void run_day(std::ifstream *infile) {
-    Grid g(infile);
+    Grid<char> g(infile);
     cout << g.repr();
 
     int sqcount = 0;

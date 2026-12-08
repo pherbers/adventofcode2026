@@ -8,6 +8,7 @@
 #include <format>
 #include <algorithm>
 #include <istream>
+#include <iterator>
 #include <map>
 #include <string>
 #include <vector>
@@ -15,17 +16,17 @@
 
 namespace fs = std::filesystem;
 
-
+template <class T>
 class Grid {
 public:
     int sizeX;
     int sizeY;
 private:
-    char* _gridmap;
+    T* _gridmap;
 
 public:
     // Create a grid filled with fillvalue
-    Grid(int sizeX, int sizeY, char fillvalue);
+    Grid(int sizeX, int sizeY, T fillvalue);
 
     // Create a grid filled with '.'
     Grid(int sizeX, int sizeY);
@@ -37,14 +38,32 @@ public:
     ~Grid();
 
     // Fill the grid with a value
-    void fill(char fillvalue);
+    void fill(T fillvalue);
 
     // Get a grid value
-    char get(int x, int y);
+    T get(int x, int y);
 
     // Set a grid value
-    char set(int x, int y, char val);
+    T set(int x, int y, T val);
 
     // Get a string representation of the grid for printing
     std::string repr();
+};
+
+class Graph {
+public:
+    std::map<int, std::vector<int>*> edges = std::map<int, std::vector<int>*>();
+
+    Graph();
+
+    void add_edge(int node_a, int node_b);
+
+
+    std::vector<int>* get_edges(int node);
+
+
+    bool has_edge(int node_a, int node_b);
+
+    // Number of connected Edges
+    int degree(int node);
 };

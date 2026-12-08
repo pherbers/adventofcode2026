@@ -23,7 +23,6 @@ target_sources(day03.out
     aoc.h
     aoc.cc
     day03.cc
-    grid.cc
 )
 
 add_executable(day04.out)
@@ -38,4 +37,12 @@ target_sources(day05.out
   PRIVATE
     aoc.h
     day05.cc
+)
+
+add_executable(day06.out)
+target_sources(day06.out
+  PRIVATE
+    aoc.h
+    aoc.cc
+    day06.cc
 )

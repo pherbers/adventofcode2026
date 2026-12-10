@@ -17,6 +17,29 @@
 
 namespace fs = std::filesystem;
 
+class Vector2i {
+    public:
+    int x, y;
+    Vector2i() {
+        this->x = 0; this->y = 0;
+    }
+    Vector2i(int x, int y) {
+        this->x = x; this->y = y;
+    }
+    friend Vector2i operator+(Vector2i lhs, const Vector2i rhs) {
+        return Vector2i(lhs.x + rhs.x, lhs.y + rhs.y);
+    }
+    friend Vector2i operator-(Vector2i lhs, const Vector2i rhs) {
+        return Vector2i(lhs.x - rhs.x, lhs.y - rhs.y);
+    }
+    friend Vector2i operator*(Vector2i lhs, const int rhs) {
+        return Vector2i(lhs.x * rhs, lhs.y * rhs);
+    }
+    friend Vector2i operator/(Vector2i lhs, const int rhs) {
+        return Vector2i(lhs.x / rhs, lhs.y / rhs);
+    }
+};
+
 template <class T>
 class Grid {
 public:

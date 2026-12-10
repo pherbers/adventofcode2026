@@ -47,3 +47,11 @@ target_sources(day06.out
     graph.cc
     day06.cc
 )
+
+add_executable(day07.out)
+target_sources(day07.out
+  PRIVATE
+    aoc.h
+    graph.cc
+    day07.cc
+)

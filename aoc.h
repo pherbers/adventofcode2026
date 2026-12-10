@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 #include <sstream>
+#include <algorithm>
 
 namespace fs = std::filesystem;
 
@@ -59,20 +60,24 @@ public:
     std::string repr();
 };
 
+template <class T>
 class Graph {
 public:
-    std::map<int, std::vector<int>*> edges = std::map<int, std::vector<int>*>();
+    std::map<T, std::vector<T>*> edges = std::map<T, std::vector<T>*>();
 
     Graph();
 
-    void add_edge(int node_a, int node_b);
+    void add_edge(const T node_a, const T node_b, const bool bidirectional=true);
 
 
-    std::vector<int>* get_edges(int node);
+    std::vector<T>* get_edges(const T node);
 
 
-    bool has_edge(int node_a, int node_b);
+    bool has_edge(const T node_a, const T node_b);
 
     // Number of connected Edges
-    int degree(int node);
+    int degree(const T node);
+
+
+    bool find_path_bfs(const T node_a, const T node_b, std::vector<T> &out_path);
 };

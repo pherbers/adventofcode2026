@@ -1,11 +1,6 @@
 #include "aoc.h"
 #include <cmath>
-#include <cstdio>
-#include <functional>
-#include <ios>
 #include <map>
-#include <numbers>
-#include <queue>
 #include <regex>
 #include <sstream>
 #include <string>
@@ -38,7 +33,7 @@ void check_grid(Grid<int> &g) {
 
 void run_day(std::ifstream *infile) {
 
-    Graph g;
+    Graph<int> g;
 
     // Read file into graph
     regex line_re = regex("^(\\d+)-([\\d,]+)$");

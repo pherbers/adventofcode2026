@@ -3,6 +3,10 @@ set(CMAKE_CXX_STANDARD 23)
 
 project(aoc2026)
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/build/$<CONFIGURATION>")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/build/$<CONFIGURATION>")
+add_subdirectory(sdl EXCLUDE_FROM_ALL)
+
 add_executable(day01.out)
 target_sources(day01.out
   PRIVATE
@@ -55,3 +59,4 @@ target_sources(day07.out
     graph.cc
     day07.cc
 )
+target_link_libraries(day07.out PRIVATE SDL3::SDL3)

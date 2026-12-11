@@ -60,3 +60,10 @@ target_sources(day07.out
     day07.cc
 )
 target_link_libraries(day07.out PRIVATE SDL3::SDL3)
+
+add_executable(day08.out)
+target_sources(day08.out
+  PRIVATE
+    aoc.h
+    day08.cc
+)

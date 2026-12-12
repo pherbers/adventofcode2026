@@ -18,10 +18,10 @@ void run_day(std::ifstream *infile) {
     string pw = line.substr(line.find(":") + 2, line.size());
 
     getline(*infile, line);
-    int pw_start = stoi(line.substr(line.find(":") + 2, line.size()));
+    const int pw_start = stoi(line.substr(line.find(":") + 2, line.size()));
 
     getline(*infile, line);
-    int pw_len = stoi(line.substr(line.find(":") + 2, line.size()));
+    const int pw_len = stoi(line.substr(line.find(":") + 2, line.size()));
 
     cout << "Starting pw: " << pw << endl << "Looking for " << pw_start << "+" << pw_len << endl;
 
@@ -44,6 +44,43 @@ void run_day(std::ifstream *infile) {
 
     cout << pwmap.substr(0, curlen + 1) << endl;
     cout << "Password is " << pwmap.substr(pw_start - 1, pw_len) << endl;
+
+    int l = pw.length();
+    // for(int i = 0; i < 12; i++) {
+    //     cout << i << ": " <<  i * (i + 1) / 2 + l << endl;
+    // }
+
+    stringstream longpw = stringstream();
+
+    long extrastart = pw_start + 100000000000000;
+
+    for(long epos = extrastart; epos < extrastart + pw_len; epos++) {
+        long x = epos;
+        // f(n) = n * (n + 1) / 2 + l
+        // f(n) = 0.5n² + 0.5n + l
+        // 0 = n² + n - 2x + l/2
+        // pq-Formel:
+        // positive n: -1/2 + sqrt(1/4 + 2x - l*2)
+        //
+        cout << x << "--";
+        while(x > pw.length()) {
+            double nf = -0.5 + sqrt(0.25 + 2. * (x - 1) - l*2.);
+            long ni = floorl(nf);
+            long nbase = ni * (ni + 1) / 2 + l;
+            long offset = x - nbase;
+            long ndownbase = (ni - 1) * ((ni - 1) + 1) / 2 + l;
+            x = 2*ni + 2 - offset;
+            cout << x << "--";
+            if(x <= 0) {
+                cout << "Kaputt" << endl;
+                break;
+            }
+        }
+        cout << pw[x - 1] << endl;
+        longpw << pw[x-1];
+    }
+
+    cout << "Extra secure password: " << longpw.str() << endl;
 }
 
 int main(int argc, char *argv[]) {

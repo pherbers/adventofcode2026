@@ -45,6 +45,7 @@ class Grid {
 public:
     int sizeX;
     int sizeY;
+    T oob = '.';
 private:
     T* _gridmap;
 

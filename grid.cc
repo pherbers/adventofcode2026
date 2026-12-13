@@ -59,18 +59,18 @@ void Grid<T>::fill(T fillvalue) {
 template<class T>
 T Grid<T>::get(int x, int y) {
     if(x < 0 || x >= sizeX)
-        return '.';
+        return oob;
     if(y < 0 || y >= sizeY)
-        return '.';
+        return oob;
     return _gridmap[y * sizeX + x];
 }
 
 template<class T>
 T Grid<T>::set(int x, int y, T val) {
     if(x < 0 || x >= sizeX)
-        return '.';
+        return oob;
     if(y < 0 || y >= sizeY)
-        return '.';
+        return oob;
 
     T prev = _gridmap[y * sizeX + x];
     _gridmap[y * sizeX + x] = val;

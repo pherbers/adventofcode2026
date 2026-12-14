@@ -38,6 +38,15 @@ class Vector2i {
     friend Vector2i operator/(Vector2i lhs, const int rhs) {
         return Vector2i(lhs.x / rhs, lhs.y / rhs);
     }
+    friend bool operator==(const Vector2i lhs, const Vector2i rhs) {
+        return lhs.x  == rhs.x and lhs.y == rhs.y;
+    }
+    friend bool operator<(const Vector2i lhs, const Vector2i rhs) {
+        return lhs.x  == rhs.x ? lhs.y < rhs.y : lhs.x < rhs.x;
+    }
+    friend bool operator> (const Vector2i& lhs, const Vector2i& rhs) { return rhs < lhs; }
+    friend bool operator<=(const Vector2i& lhs, const Vector2i& rhs) { return !(lhs > rhs); }
+    friend bool operator>=(const Vector2i& lhs, const Vector2i& rhs) { return !(lhs < rhs); }
 };
 
 template <class T>
@@ -59,6 +68,12 @@ public:
     // Create a grid from puzzle input
     Grid(std::istream *map);
 
+    // Copy constructor
+    Grid(const Grid& g);
+
+    // Slice from other grid
+    Grid(const Grid& g, int x, int y, int sizeX, int sizeY);
+
     // Deconstrucct
     ~Grid();
 
@@ -72,7 +87,7 @@ public:
     T set(int x, int y, T val);
 
     // Slow search through the grid
-    std::pair<int, int> find(T val);
+    Vector2i find(T val);
 
     // Rotates the grid by 90 degrees
     void rot90();
@@ -82,6 +97,9 @@ public:
 
     // Get a string representation of the grid for printing
     std::string repr();
+
+    // Find a path from start to end
+    bool find_path(Vector2i start, Vector2i end, std::vector<Vector2i> &out_path);
 };
 
 template <class T>

@@ -14,20 +14,20 @@ using namespace std;
 void check_grid(Grid<int> &g) {
     int offset_x, offset_y;
     auto pos1 = g.find(1);
-    offset_x = 47 - pos1.first;
-    offset_y = 30 - pos1.second;
+    offset_x = 47 - pos1.x;
+    offset_y = 30 - pos1.y;
     if( g.get(47 - offset_x, 30 - offset_y) == 1 &&
         g.get(29 - offset_x, 59 - offset_y) == 2 &&
         g.get(56 - offset_x, 35 - offset_y) ==3
     ) {
         auto pos = g.find(1);
-        cout << "1 found at (" << pos.first + offset_x << ", " << pos.second + offset_y << ")" << endl;
+        cout << "1 found at (" << pos.x + offset_x << ", " << pos.y + offset_y << ")" << endl;
         pos = g.find(2);
-        cout << "2 found at (" << pos.first + offset_x << ", " << pos.second + offset_y << ")" << endl;
+        cout << "2 found at (" << pos.x + offset_x << ", " << pos.y + offset_y << ")" << endl;
         pos = g.find(3);
-        cout << "3 found at (" << pos.first + offset_x << ", " << pos.second + offset_y << ")" << endl;
+        cout << "3 found at (" << pos.x + offset_x << ", " << pos.y + offset_y << ")" << endl;
         auto pos2026 =  g.find(2026);
-        cout << "2026 found at (" << pos2026.first + offset_x << ", " << pos2026.second + offset_y << ")" << endl;
+        cout << "2026 found at (" << pos2026.x + offset_x << ", " << pos2026.y + offset_y << ")" << endl;
     }
 }
 

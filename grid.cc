@@ -1,4 +1,6 @@
 #include "aoc.h"
+#include <queue>
+#include <set>
 
 template<class T>
 Grid<T>::Grid(int sizeX, int sizeY, T fillvalue) {
@@ -21,6 +23,35 @@ Grid<T>::Grid(int sizeX, int sizeY) {
 }
 
 template<class T>
+Grid<T>::Grid(const Grid<T>& g) {
+    this->sizeX = g.sizeX;
+    this->sizeY = g.sizeY;
+
+    // copy map
+    _gridmap = new T[sizeX * sizeY];
+    std::copy(g._gridmap, g._gridmap + sizeX * sizeY, _gridmap);
+
+    this->oob = g.oob;
+}
+
+template<class T>
+Grid<T>::Grid(const Grid<T>& g, int bx, int by, int sizeX, int sizeY) {
+    this->sizeX = std::min(sizeX, g.sizeX - bx);
+    this->sizeY = std::min(sizeY, g.sizeY - by);
+
+    // copy map
+    _gridmap = new T[this->sizeX * this->sizeY];
+
+    for(int y = 0; y < sizeY; y++) {
+        for(int x = 0; x < sizeX; x++) {
+            _gridmap[y * sizeX + x] = g._gridmap[(y + by) * g.sizeX + (x + bx)];
+        }
+    }
+
+    this->oob = g.oob;
+}
+
+template<class T>
 Grid<T>::Grid(std::istream *map) {
     std::string line;
     std::stringstream buffer;
@@ -28,6 +59,8 @@ Grid<T>::Grid(std::istream *map) {
     sizeY = 0;
     // read all into buffer
     while(getline(*map, line)){
+        if(line.length() == 0)
+            break;
         sizeX = std::max(sizeX, (int)line.length());
         sizeY++;
         buffer << line << std::endl;
@@ -36,6 +69,8 @@ Grid<T>::Grid(std::istream *map) {
     this->fill(0);
     int y = 0;
     while(getline(buffer, line)){
+        if(line.length() == 0)
+            break;
         for (int x = 0; x < line.size(); x++) {
             this->set(x, y, line.at(x));
         }
@@ -115,15 +150,66 @@ void Grid<T>::flip() {
 }
 
 template<class T>
-std::pair<int, int> Grid<T>::find(T val) {
+Vector2i Grid<T>::find(T val) {
     for(int y = 0; y < sizeY; y++) {
         for(int x = 0; x < sizeX; x++) {
             if(val == get(x, y)) {
-                return std::pair<int, int>(x, y);
+                return Vector2i(x, y);
             }
         }
     }
-    return std::pair<int, int>(-1, -1);
+    return Vector2i(-1, -1);
+}
+
+template<class T>
+bool Grid<T>::find_path(Vector2i start, Vector2i end, std::vector<Vector2i> &out_path) {
+    std::priority_queue<std::pair<int, Vector2i>> open = std::priority_queue<std::pair<int, Vector2i>>();
+    std::set<Vector2i> closed = std::set<Vector2i>();
+    std::map<Vector2i,std::pair<int, Vector2i>> pointback = std::map<Vector2i,std::pair<int, Vector2i>>();
+
+    open.push(std::pair(0, start));
+
+    while(!open.empty()) {
+        auto p = open.top();
+        int cdist = p.first;
+        Vector2i cur = p.second;
+        open.pop();
+        closed.insert(cur);
+        if(cur == end) {
+            // path found
+            // reconstructing...
+            out_path = std::vector<Vector2i>();
+            auto ret = end;
+            while(ret != start) {
+                out_path.push_back(ret);
+                ret = pointback[ret].second;
+            }
+            out_path.push_back(start);
+            std::reverse(out_path.begin(), out_path.end());
+            return true;
+        }
+        for(auto e: {
+            Vector2i(cur.x - 1, cur.y),
+            Vector2i(cur.x + 1, cur.y),
+            Vector2i(cur.x, cur.y - 1),
+            Vector2i(cur.x, cur.y + 1)
+        }) {
+            if(closed.contains(e))
+                continue;
+            if(get(e.x, e.y) == oob)
+                continue;
+            int ndist = cdist;
+            if(pointback.contains(e)) {
+                if(pointback[e].first > ndist) {
+                    pointback[e] = std::pair(ndist, cur);
+                }
+            } else {
+                pointback[e] = std::pair(ndist, cur);
+            }
+            open.push(std::pair(cdist + 1, e));
+        }
+    }
+    return false;
 }
 
 
